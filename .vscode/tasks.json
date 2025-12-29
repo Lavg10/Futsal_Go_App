@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Install flutter_rating_bar",
+			"command": "flutter pub add flutter_rating_bar",
+			"group": "build",
+			"isBackground": false
+		}
+	]
+}
