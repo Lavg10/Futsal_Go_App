@@ -1,17 +1,8 @@
 <?php
-    // Add this route for API email verification (fixes Route [verification.verify] not defined)
+   
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Route as RouteFacade;
-Route::get('/email/verify/{id}/{hash}', function (\Illuminate\Http\Request $request, $id, $hash) {
-    $user = \App\Models\User::findOrFail($id);
-    if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
-        return response()->json(['message' => 'Invalid verification link.'], 400);
-    }
-    if (! $user->hasVerifiedEmail()) {
-        $user->markEmailAsVerified();
-    }
-    return response()->json(['message' => 'Email verified!']);
-})->name('verification.verify');
+
 //futsal recomend
 use App\Http\Controllers\RecommendationController;
 Route::middleware('auth:sanctum')->get('/recommend/futsals', [RecommendationController::class, 'recommend']);
@@ -96,6 +87,16 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     Route::put('/bookings/{booking}', [BookingController::class,'update']);
 // });
 // Protect sensitive routes with 'verified' middleware
+Route::get('/email/verify/{id}/{hash}', function (\Illuminate\Http\Request $request, $id, $hash) {
+    $user = \App\Models\User::findOrFail($id);
+    if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
+        return response()->json(['message' => 'Invalid verification link.'], 400);
+    }
+    if (! $user->hasVerifiedEmail()) {
+        $user->markEmailAsVerified();
+    }
+    return response()->json(['message' => 'Email verified!']);
+})->name('verification.verify');
 Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/organizer/tournaments', [App\Http\Controllers\TournamentController::class, 'myTournaments']);
     Route::post('/logout', [AuthController::class, 'logout']);
